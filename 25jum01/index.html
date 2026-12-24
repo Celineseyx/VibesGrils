@@ -1,1000 +1,248 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Trending USA | Viral News & Videos</title>
-<meta name="description" content="Discover trending stories, viral videos, and popular moments across America.">
-<meta name="theme-color" content="#ffffff">
-
-<style>
-:root {
-    --blue: #173b70;
-    --red: #e32636;
-    --text: #202633;
-    --muted: #687386;
-    --border: #e5e7eb;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #fff;
-    color: var(--text);
-    line-height: 1.6;
-    overflow-x: hidden;
-}
-
-#particles {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-    opacity: .5;
-}
-
-header,
-main,
-footer,
-.topbar,
-.ticker {
-    position: relative;
-    z-index: 1;
-}
-
-/* TOP BAR */
-
-.topbar {
-    background: #f5f7fa;
-    border-bottom: 1px solid var(--border);
-    padding: 8px 5%;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.topbar strong {
-    color: var(--blue);
-}
-
-/* HEADER */
-
-header {
-    background: rgba(255,255,255,.97);
-    border-bottom: 1px solid var(--border);
-}
-
-.header-inner {
-    max-width: 1150px;
-    margin: auto;
-    padding: 19px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.logo {
-    font-size: 27px;
-    font-weight: 900;
-    color: var(--blue);
-    letter-spacing: -1px;
-    line-height: 1.2;
-}
-
-.logo span,
-.footer-logo span {
-    color: var(--red);
-}
-
-.logo small {
-    display: block;
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: var(--muted);
-    font-weight: normal;
-    margin-top: 5px;
-}
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-nav a {
-    color: #263348;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: var(--red);
-}
-
-/* TRENDING TICKER */
-
-.ticker {
-    background: var(--blue);
-    color: white;
-    padding: 10px 5%;
-    font-size: 12px;
-}
-
-.ticker strong {
-    background: var(--red);
-    padding: 5px 9px;
-    margin-right: 10px;
-}
-
-/* MAIN */
-
-.container {
-    max-width: 1050px;
-    width: 92%;
-    margin: 30px auto;
-}
-
-.section-heading {
-    font-size: 21px;
-    font-weight: 800;
-    border-left: 4px solid var(--red);
-    padding-left: 12px;
-    margin-bottom: 20px;
-}
-
-.section-description {
-    font-size: 14px;
-    color: var(--muted);
-    margin-top: -12px;
-    margin-bottom: 22px;
-}
-
-/* FEATURED NEWS */
-
-.featured {
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 22px;
-    margin-bottom: 35px;
-}
-
-.featured-main {
-    min-height: 430px;
-    border-radius: 8px;
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    color: white;
-    background:
-        linear-gradient(
-            0deg,
-            rgba(10,23,43,.98) 0%,
-            rgba(10,23,43,.65) 45%,
-            rgba(10,23,43,.08) 100%
-        ),
-        linear-gradient(135deg, #a8c5e5, #315985);
-    position: relative;
-    overflow: hidden;
-}
-
-.featured-main::before {
-    content: "USA";
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    font-size: 75px;
-    font-weight: 900;
-    color: rgba(255,255,255,.15);
-    pointer-events: none;
-}
-
-/* FIRST NATIVE BANNER INSIDE BLUE BOX */
-
-.native-inside-feature {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    min-height: 90px;
-    margin-bottom: 22px;
-    padding: 10px;
-    text-align: center;
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(255,255,255,.22);
-    border-radius: 6px;
-    overflow: hidden;
-}
-
-.native-inside-feature .ads-label {
-    color: rgba(255,255,255,.75);
-    font-size: 10px;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
-}
-
-/* FEATURED TEXT */
-
-.badge {
-    display: inline-block;
-    background: var(--red);
-    color: white;
-    font-size: 10px;
-    font-weight: bold;
-    padding: 5px 9px;
-    border-radius: 3px;
-    margin-bottom: 12px;
-    align-self: flex-start;
-    position: relative;
-    z-index: 1;
-}
-
-.featured-main h1 {
-    font-size: clamp(25px, 3.5vw, 35px);
-    line-height: 1.25;
-    margin-bottom: 12px;
-    position: relative;
-    z-index: 1;
-}
-
-.featured-main p {
-    font-size: 13px;
-    color: #eef3fa;
-    position: relative;
-    z-index: 1;
-}
-
-.featured-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.story {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    padding: 17px;
-    transition: .2s;
-}
-
-.story:hover {
-    border-color: #c8d4e5;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 16px rgba(0,0,0,.05);
-}
-
-.category {
-    display: block;
-    font-size: 10px;
-    font-weight: 800;
-    color: var(--red);
-    letter-spacing: .7px;
-    margin-bottom: 5px;
-}
-
-.story h3 {
-    font-size: 16px;
-    line-height: 1.4;
-    margin-bottom: 6px;
-}
-
-.story p {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-/* SECOND NATIVE BANNER */
-
-.video-native-ad {
-    width: 100%;
-    min-height: 90px;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    padding: 10px;
-    margin: 25px 0 35px;
-    text-align: center;
-    overflow: hidden;
-}
-
-.ads-label {
-    color: #9299a5;
-    font-size: 10px;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
-}
-
-/* NEWS GRID */
-
-.news-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 35px;
-}
-
-.news-card {
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    overflow: hidden;
-    background: white;
-    transition: .2s;
-}
-
-.news-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 20px rgba(0,0,0,.06);
-}
-
-.news-visual {
-    height: 150px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 45px;
-    background: linear-gradient(135deg, #edf3fa, #d9e5f3);
-}
-
-.news-body {
-    padding: 17px;
-}
-
-.news-body h3 {
-    font-size: 16px;
-    line-height: 1.4;
-    margin-bottom: 9px;
-}
-
-.news-body p {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.article-meta {
-    margin-top: 12px;
-    font-size: 10px;
-    color: #8993a3;
-}
-
-/* VIDEO SECTION */
-
-.video-section {
-    margin: 45px 0;
-}
-
-.video-intro {
-    font-size: 14px;
-    color: var(--muted);
-    margin-top: -10px;
-    margin-bottom: 20px;
-}
-
-.video-layout {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 25px;
-    align-items: center;
-}
-
-.video-card {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 8px;
-    overflow: hidden;
-    background: linear-gradient(135deg, #d8e5f4, #7899c0);
-    border: 1px solid var(--border);
-}
-
-.video-thumbnail {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.video-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: rgba(0,0,0,.25);
-}
-
-.play-button {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-left: 5px;
-    background: var(--red);
-    color: white;
-    text-decoration: none;
-    font-size: 29px;
-    box-shadow: 0 0 0 9px rgba(255,255,255,.25);
-    transition: transform .2s, background .2s;
-}
-
-.play-button:hover {
-    transform: scale(1.1);
-    background: #b81728;
-}
-
-.video-copy h2 {
-    font-size: clamp(21px, 3vw, 28px);
-    line-height: 1.3;
-    margin-bottom: 12px;
-}
-
-.video-copy p {
-    font-size: 14px;
-    color: var(--muted);
-    margin-bottom: 18px;
-}
-
-.watch-button {
-    display: inline-block;
-    background: var(--red);
-    color: white;
-    padding: 11px 20px;
-    border-radius: 5px;
-    font-size: 13px;
-    font-weight: bold;
-    text-decoration: none;
-    transition: background .2s;
-}
-
-.watch-button:hover {
-    background: #b81728;
-}
-
-/* HISTATS */
-
-.histats-section {
-    text-align: center;
-    padding: 20px 10px;
-    margin-top: 25px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 11px;
-}
-
-/* FOOTER */
-
-footer {
-    background: #f5f7fa;
-    border-top: 1px solid var(--border);
-    padding: 30px 20px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.footer-logo {
-    font-size: 23px;
-    font-weight: 900;
-    color: var(--blue);
-    margin-bottom: 8px;
-}
-
-footer p {
-    margin-top: 6px;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 720px) {
-    .header-inner {
-        flex-direction: column;
-        text-align: center;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090817">
+  <meta name="description" content="Discover featured videos and trending content.">
+  <title>VYBEMAX — Featured Video</title>
+  <style>
+    :root{
+      --bg:#090817;--panel:#121126;--panel2:#191735;--ink:#f8f7ff;
+      --muted:#aaa7c7;--purple:#9b6cff;--pink:#ff4fc8;--cyan:#54e8ff;
+      --line:rgba(255,255,255,.1);
     }
-
-    nav {
-        justify-content: center;
-        gap: 12px;
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      min-height:100vh;color:var(--ink);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(ellipse at 8% 0%,rgba(155,108,255,.23),transparent 35%),
+        radial-gradient(ellipse at 100% 25%,rgba(84,232,255,.12),transparent 30%),
+        radial-gradient(ellipse at 50% 100%,rgba(255,79,200,.10),transparent 38%),var(--bg);
+      overflow-x:hidden;
     }
-
-    .featured,
-    .video-layout {
-        grid-template-columns: 1fr;
+    body:before{
+      content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;
+      background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+      background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 85%);
     }
-
-    .featured-main {
-        min-height: 430px;
-        padding: 20px;
+    .page{position:relative;width:min(100%,760px);margin:auto;padding:0 16px 34px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:22px 2px}
+    .brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:950;letter-spacing:-.8px}
+    .brand-mark{
+      width:42px;height:42px;display:grid;place-items:center;border-radius:14px;
+      background:linear-gradient(135deg,var(--purple),var(--pink));
+      box-shadow:0 0 28px rgba(155,108,255,.42);font-size:18px
     }
-
-    .featured-main::before {
-        font-size: 60px;
-    }
-
-    .native-inside-feature {
-        margin-bottom: 20px;
-    }
-
-    .news-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .news-visual {
-        height: 180px;
-    }
-
-    .topbar {
-        justify-content: center;
-    }
-
-    .play-button {
-        width: 62px;
-        height: 62px;
-        font-size: 25px;
-    }
-}
-</style>
+    .brand span{color:var(--cyan)}
+    .live-pill{display:flex;align-items:center;gap:8px;border:1px solid rgba(84,232,255,.25);
+      border-radius:30px;padding:8px 12px;color:#a7f5ff;background:rgba(84,232,255,.07);
+      font-size:9px;font-weight:900;letter-spacing:1.5px}
+    .live-dot{width:7px;height:7px;border-radius:50%;background:#54e8ff;box-shadow:0 0 12px #54e8ff}
+    .hero{text-align:center;padding:34px 8px 24px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#c8b4ff;font-size:10px;
+      font-weight:900;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px}
+    .eyebrow:before,.eyebrow:after{content:"";width:23px;height:1px;background:linear-gradient(90deg,transparent,var(--purple))}
+    .eyebrow:after{transform:rotate(180deg)}
+    h1{font-size:clamp(34px,7vw,58px);line-height:1.02;letter-spacing:-2px;font-weight:1000}
+    h1 .gradient{display:block;background:linear-gradient(90deg,#fff 5%,#c5a8ff 45%,#55eaff 95%);
+      -webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{max-width:470px;margin:16px auto 0;color:var(--muted);font-size:13px;line-height:1.75}
+    .ad-panel{margin:15px 0 20px;padding:14px;border:1px solid var(--line);border-radius:18px;
+      background:linear-gradient(135deg,rgba(30,26,60,.9),rgba(15,15,34,.88));
+      box-shadow:0 16px 42px rgba(0,0,0,.2)}
+    .ad-label{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;
+      color:#8581a7;font-size:9px;font-weight:900;letter-spacing:2px}
+    .ad-label:before,.ad-label:after{content:"";width:35px;height:1px;background:rgba(155,108,255,.4)}
+    .native-slot{width:100%;min-width:0;overflow-wrap:anywhere}
+    .feature-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 2px 12px}
+    .feature-heading h2{font-size:13px;letter-spacing:1px;text-transform:uppercase}
+    .feature-heading span{color:#b9a0ff;font-size:9px;font-weight:900;letter-spacing:1.4px}
+    .video-card{overflow:hidden;border:1px solid rgba(176,145,255,.25);border-radius:26px;
+      background:linear-gradient(145deg,rgba(29,26,59,.98),rgba(14,14,31,.98));
+      box-shadow:0 24px 70px rgba(0,0,0,.42),0 0 40px rgba(155,108,255,.09)}
+    .card-top{display:flex;align-items:center;justify-content:space-between;padding:17px 18px}
+    .feature-tag{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:900}
+    .spark{color:var(--pink);font-size:17px}
+    .hd{padding:6px 9px;border:1px solid rgba(84,232,255,.35);border-radius:7px;
+      background:rgba(84,232,255,.08);color:var(--cyan);font-size:9px;font-weight:950;letter-spacing:1px}
+    .poster-wrap{position:relative;isolation:isolate;min-height:250px;overflow:hidden;background:#080716}
+    #videoPoster{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;
+      background:#080716;visibility:hidden;transition:transform .45s ease,filter .45s ease}
+    .poster-wrap:hover #videoPoster{transform:scale(1.015);filter:saturate(1.12)}
+    .loading{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;
+      justify-content:center;gap:13px;background:radial-gradient(circle,#29234e,#080716 72%);
+      transition:opacity .35s,visibility .35s}
+    .loading.hide{opacity:0;visibility:hidden;pointer-events:none}
+    .spinner{width:50px;height:50px;border:3px solid rgba(255,255,255,.12);
+      border-top-color:var(--pink);border-right-color:var(--cyan);border-radius:50%;animation:spin .8s linear infinite}
+    .loading strong{font-size:10px;letter-spacing:3px}
+    .loading small{color:var(--muted);font-size:10px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .play-overlay{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;
+      text-decoration:none;background:linear-gradient(180deg,rgba(8,7,22,.02),rgba(8,7,22,.12) 50%,rgba(8,7,22,.58))}
+    .play-button{width:88px;height:88px;display:grid;place-items:center;padding-left:5px;
+      border:2px solid rgba(255,255,255,.9);border-radius:50%;color:#fff;font-size:28px;
+      background:linear-gradient(135deg,var(--purple),var(--pink));
+      box-shadow:0 0 0 9px rgba(255,255,255,.12),0 0 42px rgba(255,79,200,.55);
+      animation:pulse 1.8s ease-in-out infinite;transition:transform .2s}
+    .play-overlay:hover .play-button{transform:scale(1.1)}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 8px rgba(255,255,255,.1),0 0 28px rgba(255,79,200,.42)}
+      50%{box-shadow:0 0 0 15px rgba(255,255,255,.04),0 0 48px rgba(84,232,255,.55)}}
+    .play-caption{position:absolute;bottom:18px;left:12px;right:12px;text-align:center;
+      color:#fff;font-size:10px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 12px #000}
+    .engagement{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;
+      border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .stats{display:flex;flex-wrap:wrap;gap:17px}
+    .stat{display:flex;align-items:center;gap:6px;color:#aaa7c7;font-size:11px}
+    .stat strong{color:var(--cyan)}
+    .stat .heart{color:var(--pink)}
+    .like{border:1px solid rgba(255,79,200,.4);border-radius:30px;padding:9px 13px;
+      background:rgba(255,79,200,.09);color:#ff9cde;font-size:11px;font-weight:900;cursor:pointer}
+    .like.liked{background:rgba(255,79,200,.22);color:#fff}
+    .content{padding:20px 18px 22px}
+    .content h3{font-size:21px;letter-spacing:-.5px;margin-bottom:8px}
+    .content p{color:var(--muted);font-size:12px;line-height:1.8}
+    .bottom-ad{margin-top:18px}
+    footer{text-align:center;padding:25px 8px 5px;color:#777391;font-size:10px;line-height:1.9}
+    @media(max-width:390px){.brand{font-size:18px}.live-pill{font-size:8px;padding:7px 9px}
+      .engagement{padding:12px 10px}.stats{gap:9px}.stat{font-size:10px}.play-button{width:72px;height:72px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+  </style>
 </head>
-
 <body>
+  <main class="page">
+    <header>
+      <div class="brand"><div class="brand-mark" aria-hidden="true">▶</div><div>VYBE<span>MAX</span></div></div>
+      <div class="live-pill"><i class="live-dot"></i> FEATURED HUB</div>
+    </header>
 
-<canvas id="particles"></canvas>
-
-<!-- TOP BAR -->
-
-<div class="topbar">
-    <span><strong>TRENDING USA</strong> | Viral News & Videos</span>
-    <span id="currentDate"></span>
-</div>
-
-<!-- HEADER -->
-
-<header>
-    <div class="header-inner">
-
-        <div class="logo">
-            TRENDING<span>USA</span>
-            <small>VIRAL VIDEOS • LATEST STORIES</small>
-        </div>
-
-        <nav>
-            <a href="#home">HOME</a>
-            <a href="#trending">TRENDING</a>
-            <a href="#stories">USA NEWS</a>
-            <a href="#videos">VIRAL VIDEOS</a>
-        </nav>
-
-    </div>
-</header>
-
-<!-- TRENDING TICKER -->
-
-<div class="ticker">
-    <strong>TRENDING NOW</strong>
-    Viral moments, internet sensations, and stories everyone is talking about.
-</div>
-
-<main class="container" id="home">
-
-    <!-- TRENDING IN AMERICA -->
-
-    <section id="trending">
-
-        <h2 class="section-heading">Trending in America</h2>
-
-        <p class="section-description">
-            Discover interesting stories and viral moments from across the internet.
-        </p>
-
-        <!-- FEATURED BOX WITH FIRST NATIVE BANNER INSIDE -->
-
-        <div class="featured">
-
-            <article class="featured-main">
-
-                <!-- NATIVE BANNER 1 -->
-
-                <div class="native-inside-feature">
-
-                    <div class="ads-label">ADVERTISEMENT</div>
-
-                    <script
-                        data-cfasync="false"
-                        async
-                        type="text/javascript"
-                        src="https://qw.rolledipocras.com/tiTtAiKEeLuZ/151239">
-                    </script>
-
-                </div>
-
-                <!-- FEATURED HEADLINE -->
-
-                <span class="badge">VIRAL SPOTLIGHT</span>
-
-                <h1>The Internet Can't Stop Talking About These Viral Moments</h1>
-
-                <p>
-                    From unexpected public moments to heartwarming real-life
-                    stories, online videos continue to capture the attention
-                    of audiences across the United States.
-                </p>
-
-            </article>
-
-            <!-- SIDE STORIES -->
-
-            <div class="featured-list">
-
-                <article class="story">
-                    <span class="category">INTERNET CULTURE</span>
-
-                    <h3>Why Everyday Moments Can Become Internet Sensations</h3>
-
-                    <p>
-                        Ordinary moments sometimes become popular when viewers
-                        find them surprising, funny, or relatable.
-                    </p>
-                </article>
-
-                <article class="story">
-                    <span class="category">VIRAL VIDEOS</span>
-
-                    <h3>Unexpected Reactions Are Capturing Online Attention</h3>
-
-                    <p>
-                        Authentic reactions and surprising scenes continue
-                        to inspire conversations on social media.
-                    </p>
-                </article>
-
-                <article class="story">
-                    <span class="category">SOCIAL MEDIA</span>
-
-                    <h3>The Short Videos Keeping Viewers Watching</h3>
-
-                    <p>
-                        Quick storytelling and memorable moments remain
-                        popular features of online entertainment.
-                    </p>
-                </article>
-
-            </div>
-
-        </div>
-
+    <section class="hero">
+      <div class="eyebrow">THE NEXT WATCH EXPERIENCE</div>
+      <h1>Find Your Next<span class="gradient">Favorite Video.</span></h1>
+      <p>A fresh spot for featured content. Explore the preview below and continue with one simple tap.</p>
     </section>
 
-    <!-- LATEST STORIES -->
-
-    <section id="stories">
-
-        <h2 class="section-heading">Latest Viral Stories</h2>
-
-        <p class="section-description">
-            Real-life moments, digital trends, and stories people love to share.
-        </p>
-
-        <div class="news-grid">
-
-            <article class="news-card">
-
-                <div class="news-visual">📱</div>
-
-                <div class="news-body">
-                    <span class="category">SOCIAL MEDIA</span>
-
-                    <h3>How a Short Video Can Reach Millions of People</h3>
-
-                    <p>
-                        A compelling opening, a relatable situation, and
-                        a surprising ending can help a video reach a wider audience.
-                    </p>
-
-                    <div class="article-meta">INTERNET CULTURE</div>
-                </div>
-
-            </article>
-
-            <article class="news-card">
-
-                <div class="news-visual">😲</div>
-
-                <div class="news-body">
-                    <span class="category">UNEXPECTED MOMENTS</span>
-
-                    <h3>The Surprising Moments That Make People Hit Share</h3>
-
-                    <p>
-                        Unexpected encounters and genuine reactions often
-                        inspire conversations across online communities.
-                    </p>
-
-                    <div class="article-meta">TRENDING STORIES</div>
-                </div>
-
-            </article>
-
-            <article class="news-card">
-
-                <div class="news-visual">🌎</div>
-
-                <div class="news-body">
-                    <span class="category">ONLINE TRENDS</span>
-
-                    <h3>Why People Love Watching Real-Life Stories Online</h3>
-
-                    <p>
-                        Heartwarming acts and unbelievable coincidences
-                        give audiences something memorable to share.
-                    </p>
-
-                    <div class="article-meta">VIRAL CULTURE</div>
-                </div>
-
-            </article>
-
-        </div>
-
+    <!-- NATIVE AD SLOT 1: kode iklan dari sumber asli -->
+    <section class="ad-panel" aria-label="Advertisement">
+      <div class="ad-label">ADVERTISEMENT</div>
+      <div class="native-slot">
+        <script data-cfasync="false" async type="text/javascript"
+          src="//qw.rolledipocras.com/tiTtAiKEeLuZ/151239"></script>
+      </div>
     </section>
 
-    <!-- NATIVE BANNER 2 -->
+    <div class="feature-heading"><h2>✦ Featured video</h2><span>HD PREVIEW</span></div>
+    <article class="video-card">
+      <div class="card-top">
+        <div class="feature-tag"><span class="spark">✦</span> Editor's spotlight</div>
+        <div class="hd">HD QUALITY</div>
+      </div>
 
-    <div class="video-native-ad">
-
-        <div class="ads-label">ADVERTISEMENT</div>
-
-        <div id="native-ad-script-slot">
-
-            <script
-                data-cfasync="false"
-                async
-                type="text/javascript"
-                src="https://ju.bionomysolera.com/tKxL7nY316cl3r5/155722">
-            </script>
-
+      <div class="poster-wrap">
+        <div class="loading" id="photoLoading">
+          <div class="spinner"></div>
+          <strong>PREPARING PREVIEW</strong>
+          <small>Just a moment...</small>
         </div>
+        <img id="videoPoster" src="https://cdn.imgso.co/GDKFCSkqE.jpg"
+          alt="Featured video preview" fetchpriority="high">
+        
+        <a class="play-overlay" href="https://celineseyx.github.io/American/pop/"
+          target="_blank" rel="noopener noreferrer" aria-label="Play featured video">
+          <span class="play-button" aria-hidden="true">▶</span>
+          <span class="play-caption">TAP TO CONTINUE</span>
+        </a>
+      </div>
 
-    </div>
-
-    <!-- FEATURED VIDEO -->
-
-    <section class="video-section" id="videos">
-
-        <h2 class="section-heading">Watch the Viral Video</h2>
-
-        <p class="video-intro">
-            Curious to see the full story? Click below to continue watching.
-        </p>
-
-        <div class="video-layout">
-
-            <div class="video-card">
-
-                <img
-                    class="video-thumbnail"
-                    src="https://cdn.aceimg.com/GDKFCSkqE.jpg"
-                    alt="Featured video thumbnail"
-                    loading="lazy"
-                >
-
-                <div class="video-overlay">
-
-                    <a
-                        class="play-button"
-                        href="https://x-hubb.github.io/Badiesgirlhub/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Watch the video"
-                    >▶</a>
-
-                </div>
-
-            </div>
-
-            <div class="video-copy">
-
-                <span class="category">FEATURED VIDEO</span>
-
-                <h2>Watch the Featured Video</h2>
-
-                <p>
-                    Click the play button to continue to the video page.
-                </p>
-
-                <a
-                    class="watch-button"
-                    href="https://x-hubb.github.io/Badiesgirlhub/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >▶ &nbsp; Watch Now →</a>
-
-            </div>
-
+      <div class="engagement">
+        <div class="stats">
+          <div class="stat">◉ <strong>12.8K</strong> views</div>
+          <div class="stat"><span class="heart">♥</span> <strong id="likeCount">2.4K</strong> likes</div>
         </div>
+        <button class="like" id="likeButton" type="button" aria-pressed="false">♡ Like</button>
+      </div>
 
-    </section>
+      <div class="content">
+        <h3>Ready for the next watch?</h3>
+        <p>Press the play button on the preview to open the next page. Enjoy exploring more featured content on VYBEMAX.</p>
 
-    <p style="font-size:11px;color:#8993a3;margin-bottom:25px;">
-        Editorial note: The stories on this demo page are illustrative examples
-        and are not verified reports of current trending events.
-    </p>
+        <!-- Native ad tambahan opsional: gunakan hanya jika slot tambahan tersedia di akun iklan -->
+        <!--
+        <div class="ad-panel bottom-ad" aria-label="Advertisement">
+          <div class="ad-label">ADVERTISEMENT</div>
+          <div class="native-slot">PASTE_ADDITIONAL_NATIVE_CODE_HERE</div>
+        </div>
+        -->
+      </div>
+    </article>
 
-    <!-- HISTATS COUNTER -->
+    <footer>
+      <div>© 2026 VYBEMAX</div>
+      <div>DISCOVER • EXPLORE • WATCH</div>
+      <div>Engagement figures shown are illustrative, not live analytics.</div>
+    </footer>
+  </main>
 
-    <div class="histats-section">
-        <div id="histats_counter"></div>
+  <script>
+    // Preview loading state
+    (function(){
+      const poster=document.getElementById("videoPoster");
+      const loading=document.getElementById("photoLoading");
+      if(!poster||!loading)return;
+      let ready=false,delay=false,done=false;
+      function finish(){
+        if(done||!ready||!delay)return;
+        done=true;poster.style.visibility="visible";loading.classList.add("hide");
+        setTimeout(()=>loading.remove(),400);
+      }
+      poster.addEventListener("load",()=>{ready=true;finish()});
+      poster.addEventListener("error",()=>{ready=true;finish()});
+      if(poster.complete)ready=true;
+      setTimeout(()=>{delay=true;finish()},900);
+      finish();
+    })();
 
-        <noscript>
-            <a href="/" target="_blank" rel="noopener noreferrer">
-                <img
-                    src="https://sstatic1.histats.com/0.gif?5044778&101"
-                    alt="Website visitor statistics"
-                    style="border:0;"
-                >
-            </a>
-        </noscript>
-    </div>
+    // Like button: visual demo only; does not send data to a server
+    (function(){
+      const button=document.getElementById("likeButton");
+      const count=document.getElementById("likeCount");
+      if(!button||!count)return;
+      let liked=false;
+      const initial=2400;
+      const format=n=>n>=1000?(n/1000).toFixed(1).replace(/\.0$/,"")+"K":String(n);
+      button.addEventListener("click",()=>{
+        liked=!liked;
+        count.textContent=format(initial+(liked?1:0));
+        button.classList.toggle("liked",liked);
+        button.setAttribute("aria-pressed",String(liked));
+        button.textContent=liked?"♥ Liked":"♡ Like";
+      });
+    })();
+  </script>
 
-</main>
-
-<!-- FOOTER -->
-
-<footer>
-
-    <div class="footer-logo">
-        TRENDING<span>USA</span>
-    </div>
-
-    <p>Discover What's Trending Across America.</p>
-
-    <p>
-        &copy; <span id="year"></span> Trending USA. All rights reserved.
-    </p>
-
-</footer>
-
-<!-- HISTATS TRACKING -->
-
-<script type="text/javascript">
-var _Hasync = _Hasync || [];
-
-_Hasync.push([
-    'Histats.start',
-    '1,5044778,4,8,210,40,00011111'
-]);
-
-_Hasync.push(['Histats.fasi', '1']);
-_Hasync.push(['Histats.track_hits', '']);
-
-(function() {
-    var hs = document.createElement('script');
-    hs.type = 'text/javascript';
-    hs.async = true;
-    hs.src = 'https://s10.histats.com/js15_as.js';
-
-    (
-        document.getElementsByTagName('head')[0] ||
-        document.getElementsByTagName('body')[0]
-    ).appendChild(hs);
-})();
-</script>
-
-<!-- PARTICLE ANIMATION -->
-
-<script>
-document.getElementById("currentDate").textContent =
-    new Date().toLocaleDateString("en-US", {
-        weekday: "short",
-        year: "numeric",
-        month: "short",
-        day: "numeric"
-    });
-
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-const canvas = document.getElementById("particles");
-const ctx = canvas.getContext("2d");
-
-let particles = [];
-let width = 0;
-let height = 0;
-
-function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    width = window.innerWidth;
-    height = window.innerHeight;
-
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-
-    canvas.style.width = width + "px";
-    canvas.style.height = height + "px";
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const count = Math.min(
-        55,
-        Math.max(20, Math.floor(width / 22))
-    );
-
-    particles = [];
-
-    for (let i = 0; i < count; i++) {
-        particles.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            r: Math.random() * 2 + 0.5,
-            dx: (Math.random() - 0.5) * 0.35,
-            dy: (Math.random() - 0.5) * 0.35
-        });
-    }
-}
-
-function animateParticles() {
-    ctx.clearRect(0, 0, width, height);
-
-    particles.forEach((p, i) => {
-        p.x += p.dx;
-        p.y += p.dy;
-
-        if (p.x < 0 || p.x > width) p.dx *= -1;
-        if (p.y < 0 || p.y > height) p.dy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-
-        ctx.fillStyle = "rgba(23, 59, 112, 0.22)";
-        ctx.fill();
-
-        for (let j = i + 1; j < particles.length; j++) {
-            const q = particles[j];
-
-            const dx = p.x - q.x;
-            const dy = p.y - q.y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-
-            if (distance < 95) {
-                ctx.beginPath();
-                ctx.moveTo(p.x, p.y);
-                ctx.lineTo(q.x, q.y);
-
-                ctx.strokeStyle =
-                    `rgba(23, 59, 112, ${0.07 * (1 - distance / 95)})`;
-
-                ctx.lineWidth = 0.7;
-                ctx.stroke();
-            }
-        }
-    });
-
-    requestAnimationFrame(animateParticles);
-}
-
-window.addEventListener("resize", resizeCanvas);
-
-resizeCanvas();
-animateParticles();
-</script>
-
+  <!-- HISTATS: ID dan konfigurasi dipertahankan dari sumber asli -->
+  <script type="text/javascript">
+    var _Hasync = _Hasync || [];
+    _Hasync.push(["Histats.start", "1,5044778,4,0,0,0,00010000"]);
+    _Hasync.push(["Histats.fasi", "1"]);
+    _Hasync.push(["Histats.track_hits", ""]);
+    (function () {
+      var hs = document.createElement("script");
+      hs.type = "text/javascript";
+      hs.async = true;
+      hs.src = "https://s10.histats.com/js15_as.js";
+      hs.onload = function () { console.log("Histats script berhasil dimuat."); };
+      hs.onerror = function () { console.error("Histats gagal dimuat."); };
+      (document.head || document.body).appendChild(hs);
+    })();
+  </script>
+  <noscript>
+    <a href="https://www.histats.com/" target="_blank" rel="noopener noreferrer">
+      <img src="https://sstatic1.histats.com/0.gif?5044778&101" alt="" border="0">
+    </a>
+  </noscript>
 </body>
 </html>
